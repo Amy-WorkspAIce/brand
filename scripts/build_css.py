@@ -8,6 +8,17 @@ system prefers light and no data-theme is set ("system" mode in apps).
 import json
 import pathlib
 import re
+import sys
+
+
+def utf8_output() -> None:
+    """Print UTF-8 whatever the console's code page, so non-ASCII text can't crash (AMY-186)."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+
+utf8_output()
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 tokens = json.loads((ROOT / "tokens" / "tokens.json").read_text(encoding="utf-8"))
